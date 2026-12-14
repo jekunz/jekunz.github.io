@@ -9,6 +9,10 @@ author_profile: true
 
 {% include base_path %}
 
-<ul>{% for post in site.publications reversed %}
-  {% include archive-single-cv.html %}
-{% endfor %}</ul>
+{% assign publications_by_year = site.publications | reverse | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in publications_by_year %}
+  <h2 id="{{ year.name | slugify }}" class="archive__subtitle">{{ year.name }}</h2>
+  <ul>{% for post in year.items %}
+    {% include archive-single-cv.html %}
+  {% endfor %}</ul>
+{% endfor %}
